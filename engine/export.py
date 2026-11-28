@@ -494,28 +494,24 @@ def export_pdf(solution: Solution, problem: ProblemInstance, path: str | Path) -
             pdf.cell(col_w_loc, row_h_leg, loc_text[:46], border=1, align="L")
             pdf.cell(col_w_fac, row_h_leg, fac_text[:56], border=1, align="L")
 
-        # ---- SIGNATURES BLOCK ----
-        sig_y = leg_row_y + (max_leg_rows * row_h_leg) + 1.5
-        if SIGNATURES_IMG.exists():
-            # Exact official signatures strip
-            pdf.image(str(SIGNATURES_IMG), x=margin_x + 1, y=sig_y, w=content_w - 2, h=16)
-        else:
-            # Elegant typographic fallback
-            pdf.set_xy(margin_x, sig_y + 4)
-            pdf.set_font("Helvetica", "B", 7)
-            col_sig = content_w / 5.0
-            sig_titles = [
-                ("Dr. Ajitkumar G. / Pradnya J. / Mrudul A.", "Timetable Coordinator"),
-                ("Dr. Kriti Srivastava", "Head of Department, CSE-DS"),
-                ("Dr. Amit Chaudhari", "Timetable Convener"),
-                ("Dr. Narendra M. Shekokar", "Vice Principal"),
-                ("Dr. Hari Vasudevan", "Principal"),
-            ]
-            for name, title in sig_titles:
-                pdf.cell(col_sig, 3.5, name, align="C")
-            pdf.ln(3.5)
-            pdf.set_font("Helvetica", "", 6.5)
-            for name, title in sig_titles:
-                pdf.cell(col_sig, 3.5, title, align="C")
+        # ---- INSTITUTIONAL AUTHORITIES BLOCK (RESERVED SIGNING SPACE + NAMES & TITLES ONLY) ----
+        # Leave 12mm of blank physical signing space above names for authentic pen signatures
+        sig_y = leg_row_y + (max_leg_rows * row_h_leg) + 12.0
+        pdf.set_xy(margin_x, sig_y)
+        pdf.set_font("Helvetica", "B", 7)
+        col_sig = content_w / 5.0
+        sig_titles = [
+            ("Dr. Ajitkumar G. / Pradnya J. / Mrudul A.", "Timetable Coordinator"),
+            ("Dr. Kriti Srivastava", "Head of Department, CSE-DS"),
+            ("Dr. Amit Chaudhari", "Timetable Convener"),
+            ("Dr. Narendra M. Shekokar", "Vice Principal"),
+            ("Dr. Hari Vasudevan", "Principal"),
+        ]
+        for name, title in sig_titles:
+            pdf.cell(col_sig, 3.5, name, align="C")
+        pdf.ln(3.5)
+        pdf.set_font("Helvetica", "", 6.5)
+        for name, title in sig_titles:
+            pdf.cell(col_sig, 3.5, title, align="C")
 
     pdf.output(str(path))
